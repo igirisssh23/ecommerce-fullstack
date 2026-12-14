@@ -52,7 +52,7 @@ public class CategoryController {
 		return ResponseEntity.status(HttpStatus.OK).body(categoryService.findCategoryById(id));
 	}
 
-	@PutMapping("api/v1/categories/{id}")
+	@PutMapping("/api/v1/categories/{id}")
 	public ResponseEntity<CategoryResponse> updateCategory(@PathVariable long id,
 			@Valid @RequestBody CategoryRequest request) {
 

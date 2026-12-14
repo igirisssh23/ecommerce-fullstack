@@ -58,9 +58,6 @@ public class CategoryService {
 		return toResponse(category);
 	}
 
-	private CategoryResponse toResponse(Category category) {
-		return new CategoryResponse(category.getId(), category.getName(), category.getDescription());
-	}
 
 	// UPDATE CATEGORY
 	public CategoryResponse updateCategory(long id, CategoryRequest request) {
@@ -91,4 +88,7 @@ public class CategoryService {
 
 	}
 
+	private CategoryResponse toResponse(Category category) {
+		return new CategoryResponse(category.getId(), category.getName(), category.getDescription());
+	}
 }
