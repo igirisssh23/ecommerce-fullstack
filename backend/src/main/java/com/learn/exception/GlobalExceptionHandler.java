@@ -12,6 +12,15 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<String> handleDuplicateResource(DuplicateResourceException ex) {
 		return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
 	}
+	 
+	 @ExceptionHandler(ResourceNotFoundException.class)
+	 public ResponseEntity<String> handleResourceNotFound(ResourceNotFoundException ex){
+		 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ex.getMessage());
+	 }
 
+	 @ExceptionHandler(ResourceInUseException.class)
+	 public ResponseEntity<String> handleResourceInUse(ResourceInUseException ex) {
+	     return ResponseEntity.status(HttpStatus.CONFLICT).body(ex.getMessage());
+	 }
 	
 }
