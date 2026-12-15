@@ -1,6 +1,9 @@
 package com.learn.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.learn.dto.request.ProductRequest;
 import com.learn.dto.response.ProductResponse;
@@ -9,6 +12,7 @@ import com.learn.entity.Product;
 import com.learn.exception.ResourceNotFoundException;
 import com.learn.repository.CategoryRepository;
 import com.learn.repository.ProductRepository;
+
 
 @Service
 public class ProductService {
@@ -40,11 +44,32 @@ public class ProductService {
 		return toResponse(savedProduct);
 	}
 
-	public ProductResponse toResponse(Product product) {
+	private ProductResponse toResponse(Product product) {
 		return new ProductResponse(product.getId(), product.getName(), product.getDescription(), product.getImageUrl(),
 				product.getCategory().getId(), product.getCategory().getName(), product.getPrice(),
 				product.getStockQuantity(), product.isActive());
 
 	}
+
+	@Transactional(readOnly = true)
+	public ProductResponse getProductById(Long id) {
+		Product product = productRepository.findByIdAndActiveTrue(id)
+				.orElseThrow(() -> new ResourceNotFoundException("Product not found with id: "+id));
+
+		
+
+		return toResponse(product);
+		
+	}
+
+	@Transactional(readOnly = true)
+	public List<ProductResponse> getAllProducts() {
+
+		List<Product> list = productRepository.findAllByActiveTrue();
+
+		return list.stream().map(c -> toResponse(c)).toList();
+	}
+	
+	
 
 }
